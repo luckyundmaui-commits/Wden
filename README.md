@@ -2,13 +2,34 @@
 
 A read-only TUI for accessing Bitwarden vault contents from the terminal.
 
+## Overview
+
+wden is a simple terminal interface for Bitwarden, written in Rust.
+
 **WARNING: This application is experimental and has not been audited. Use at your own risk.**
 
 This project is not associated with the Bitwarden project nor Bitwarden Inc.
 
 ![Screenshot](doc/vault_screenshot.png)
 
----
+### Features
+
+- Listing Login, Identity, Card, and Note items
+- Copy usernames and passwords
+    - Bypasses clipboard history in Windows and KDE Plasma
+- View organization items
+- Fuzzy search
+- Download attachment files from items
+- 2FA login (only authenticator code apps and email supported as 2FA methods)
+- Connect to self-hosted Bitwarden-compatible instances (configurable URLs)
+- Automatic vault locking after a configurable period
+- Multiple profiles (configurations)
+- Experimental support for unlocking the vault via biometric auth (PAM or Windows Hello)
+
+### Todo
+
+- Folder support
+- Local vault caching / offline support?
 
 ## Usage
 
@@ -77,23 +98,6 @@ All existing profiles can be listed with the `--list-profiles` parameter.
 
 Configuration files, one for each profile, are stored under the user's config directory (by default, `~/.config/wden` on Linux and `%appdata%\wden` on Windows).
 
----
+## License
 
-## Features
-
-- Listing Login, Identity, Card, and Note items
-- Copy usernames and passwords
-    - Bypasses clipboard history in Windows and KDE Plasma
-- View organization items
-- Fuzzy search
-- Download attachment files from items
-- 2FA login (only authenticator code apps and email supported as 2FA methods)
-- Connect to self-hosted Bitwarden-compatible instances (configurable URLs)
-- Automatic vault locking after a configurable period
-- Multiple profiles (configurations)
-- Experimental support for unlocking the vault via biometric auth (PAM or Windows Hello)
-
-## Todo
-
-- Folder support
-- Local vault caching / offline support?
+MIT. See [LICENSE](LICENSE).
